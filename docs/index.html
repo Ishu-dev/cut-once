@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cut Once: design a wardrobe, get the plywood cuts</title>
+<meta name="description" content="Set a wardrobe's size and see it in 3D, then slide it apart onto plywood sheets. Gives the cut list, hinges, tape and a DXF drawing for the carpenter.">
+<meta property="og:title" content="Cut Once"><meta property="og:description" content="Design a wardrobe. Slide it apart onto plywood sheets."><meta property="og:image" content="https://ishu-dev.github.io/cut-once/cover.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23f7c600'/><path d='M4 0v14M10 0v9M16 0v14M22 0v9M28 0v14' stroke='%23111' stroke-width='2'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Stardos+Stencil:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script></head>
+<body>
+<main>
+<section class="stage" aria-label="3D view"><canvas id="view" tabindex="0" aria-label="Wardrobe in 3D. Drag to turn, scroll with Control to zoom, arrow keys also turn."></canvas>
+  <div class="title"><h1>Cut Once</h1><p>Set the size. Slide it apart. Hand the sheets to your carpenter.</p></div>
+  <div id="tip" role="status"></div>
+  <div class="dock"><button id="open" type="button" aria-pressed="false">Open doors</button><label class="slide"><span>Built</span><input id="apart" type="range" min="0" max="1" step="0.001" value="0" aria-label="Slide from built wardrobe to cut sheets"><span>Cut</span></label></div>
+</section>
+<form class="panel" onsubmit="return false" aria-label="Wardrobe settings">
+  <div id="tapes"></div>
+  <fieldset><legend>Bays, left to right</legend><div id="bays"></div><button id="add" type="button">Add a bay</button></fieldset>
+  <fieldset class="row"><legend>Doors</legend><label><input type="checkbox" id="doors"> Hinged doors</label><div id="swatch" role="radiogroup" aria-label="Door colour"></div></fieldset>
+  <label class="check"><input type="checkbox" id="grain"> Keep wood grain in one direction</label>
+</form>
+</main>
+<div id="say" role="status"></div>
+<section class="out" id="out">
+  <div class="take"><p id="totals"></p><div><button id="dxf" type="button">DXF drawing</button><button id="csv" type="button">Cut list CSV</button><button id="link" type="button">Copy link</button><button id="print" type="button">Print</button></div></div>
+  <div class="cols"><div><h2>Cut list</h2><div class="scroll"><table><thead><tr><th>Mark</th><th>Board</th><th>No.</th><th>Length</th><th>Width</th><th>Thick</th><th>Tape edges</th></tr></thead><tbody id="list"></tbody></table></div><h2>Also buy</h2><ul id="buy"></ul></div>
+  <div><h2>Sheets, 8 × 4 ft</h2><div id="sheets"></div></div></div>
+</section>
+<footer><p>Sizes are in millimetres and are what the saw should cut, with 1 mm left for each taped edge, a 4 mm blade and 10 mm trimmed off each side of the sheet. Boards are 18 mm, backs and drawer bases 6 mm, drawer boxes 12 mm. Measure your own wall, and let your carpenter check the list before cutting. <a href="https://github.com/Ishu-dev/cut-once">Code and tests</a></p></footer>
+<script type="module" src="app.js"></script></body></html>
